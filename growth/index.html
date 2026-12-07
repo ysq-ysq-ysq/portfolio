@@ -8031,5 +8031,54 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
       if (url && a) { a.href = url; }
     })();
   </script>
+<script>
+/* ===== 性能优化补丁（2026-12-07） ===== */
+(function () {
+  if (!window.THREE || !THREE.WebGLRenderer) return;
+  var proto = THREE.WebGLRenderer.prototype;
+
+  var origSetPixelRatio = proto.setPixelRatio;
+  proto.setPixelRatio = function (r) {
+    return origSetPixelRatio.call(this, Math.min(r, 1.25));
+  };
+
+  var FRAME_MS = 33;
+  var SCROLL_MS = 130;
+  var scrolling = false, scrollTimer = 0;
+
+  window.addEventListener('scroll', function () {
+    scrolling = true;
+    if (scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () { scrolling = false; }, SCROLL_MS);
+  }, { passive: true });
+
+  var rectCache = new WeakMap();
+  var lastFrame = new WeakMap();
+  var origRender = proto.render;
+
+  proto.render = function (scene, camera) {
+    if (document.hidden) return;
+    var now = performance.now();
+    var last = lastFrame.get(this) || 0;
+    if (now - last < FRAME_MS) return;
+    lastFrame.set(this, now);
+    if (scrolling) return;
+
+    var el = this.domElement;
+    if (!el) return;
+    var c = rectCache.get(el);
+    if (!c || now - c.t > 240) {
+      var r = el.getBoundingClientRect();
+      c = { t: now, top: r.top, bottom: r.bottom, h: r.height, w: r.width };
+      rectCache.set(el, c);
+    }
+    var vh = window.innerHeight;
+    var fullscreenFixed = c.h >= vh * 0.9;
+    if (!fullscreenFixed && (c.bottom < -260 || c.top > vh + 260 || c.w < 2)) return;
+
+    return origRender.call(this, scene, camera);
+  };
+})();
+</script>
 </body>
 </html>
