@@ -8080,5 +8080,101 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
   };
 })();
 </script>
+<script>
+/* ===== 性能优化补丁 v2（2026-12-07）
+   目标：DPR 上限 1.25 / 30fps 节流 / 滚动与离屏时暂停所有 WebGL 渲染（含 srcdoc iframe） ===== */
+(function () {
+  var DPR_CAP = 1.25, FRAME_MS = 33, SCROLL_MS = 130;
+  var busy = false, timer = 0;
+
+  function markScroll() {
+    busy = true;
+    window.__qzBusy = true;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { busy = false; window.__qzBusy = false; }, SCROLL_MS);
+  }
+  window.addEventListener('scroll', markScroll, { passive: true, capture: true });
+  document.addEventListener('scroll', markScroll, { passive: true, capture: true });
+  window.addEventListener('wheel', markScroll, { passive: true });
+  window.addEventListener('touchmove', markScroll, { passive: true });
+
+  function patchWin(w) {
+    try {
+      if (!w || !w.THREE || !w.THREE.WebGLRenderer) return false;
+      var proto = w.THREE.WebGLRenderer.prototype;
+      if (proto.__qzPatched) return true;
+      proto.__qzPatched = true;
+
+      var origSetPixelRatio = proto.setPixelRatio;
+      proto.setPixelRatio = function (r) {
+        return origSetPixelRatio.call(this, Math.min(r, DPR_CAP));
+      };
+
+      var outer = w.parent && w.parent !== w ? w.parent : null;
+      var frameEl = null;
+      try { frameEl = w.frameElement || null; } catch (e) { frameEl = null; }
+
+      var rectCache = new WeakMap();
+      var lastFrame = new WeakMap();
+      var origRender = proto.render;
+
+      proto.render = function (scene, camera) {
+        if (w.document.hidden) return;
+        var now = w.performance.now();
+        var last = lastFrame.get(this) || 0;
+        if (now - last < FRAME_MS) return;
+        lastFrame.set(this, now);
+
+        if (busy || (outer && outer.__qzBusy)) return;
+
+        var el = this.domElement;
+        if (!el) return;
+
+        var top, bottom, width, height;
+        if (frameEl && frameEl.getBoundingClientRect) {
+          var fr = rectCache.get(frameEl);
+          if (!fr || now - fr.t > 240) {
+            var rr = frameEl.getBoundingClientRect();
+            fr = { t: now, top: rr.top, bottom: rr.bottom, w: rr.width, h: rr.height };
+            rectCache.set(frameEl, fr);
+          }
+          top = fr.top; bottom = fr.bottom; width = fr.w; height = fr.h;
+        } else {
+          var c = rectCache.get(el);
+          if (!c || now - c.t > 240) {
+            var r = el.getBoundingClientRect();
+            c = { t: now, top: r.top, bottom: r.bottom, w: r.width, h: r.height };
+            rectCache.set(el, c);
+          }
+          top = c.top; bottom = c.bottom; width = c.w; height = c.h;
+        }
+
+        if (width < 2) return;
+        var vh = w.innerHeight || 800;
+        var fixedFullscreen = height >= vh * 0.9;
+        if (!fixedFullscreen && (bottom < -280 || top > vh + 280)) return;
+
+        return origRender.call(this, scene, camera);
+      };
+
+      try { w.dispatchEvent(new w.Event('resize')); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+
+  var rounds = 0;
+  function boot() {
+    rounds++;
+    patchWin(window);
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      try { patchWin(frames[i].contentWindow); } catch (e) {}
+    }
+    if (rounds < 40) setTimeout(boot, 250);
+  }
+  boot();
+  window.addEventListener('load', function () { patchWin(window); setTimeout(boot, 300); });
+})();
+</script>
 </body>
 </html>
