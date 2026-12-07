@@ -8157,7 +8157,12 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
         return origRender.call(this, scene, camera);
       };
 
-      try { w.dispatchEvent(new w.Event('resize')); } catch (e) {}
+      var kicks = [0, 800, 2000, 4000];
+      kicks.forEach(function (d) {
+        setTimeout(function () {
+          try { w.dispatchEvent(new w.Event('resize')); } catch (e) {}
+        }, d);
+      });
       return true;
     } catch (e) { return false; }
   }
