@@ -1439,18 +1439,12 @@
         </div>
         <div class="grid md:grid-cols-2 gap-5">
           <article class="rounded-3xl border border-white/80 bg-white/35 backdrop-blur-sm p-4 sm:p-5 shadow-lg">
-            <div class="aspect-[4/3] rounded-2xl border border-dashed border-[#527b8b]/50 bg-gradient-to-br from-sky-100/70 via-white/50 to-amber-50/70 flex flex-col items-center justify-center text-center px-5" data-photo-container="track">
-              <span class="text-4xl mb-3" aria-hidden="true">🌇</span>
-              <span class="text-xs tracking-widest uppercase text-[#295c78]" data-i18n="keepsakePhotoPlaceholder">Photo will be placed here</span>
-            </div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/70 bg-white/30" data-photo-container="track"></div>
             <h3 class="font-display text-xl font-semibold text-[#082438] mt-4" data-i18n="keepsakeTrackTitle">A Place on the Track</h3>
             <p class="text-sm leading-relaxed text-[#143f59] mt-1.5" data-i18n="keepsakeTrackText">A photograph of the school track where I ran laps with friends and watched the rare evening clouds.</p>
           </article>
           <article class="rounded-3xl border border-white/80 bg-white/35 backdrop-blur-sm p-4 sm:p-5 shadow-lg">
-            <div class="aspect-[4/3] rounded-2xl border border-dashed border-[#527b8b]/50 bg-gradient-to-br from-violet-100/60 via-white/55 to-rose-50/70 flex flex-col items-center justify-center text-center px-5" data-photo-container="avatar">
-              <span class="text-4xl mb-3" aria-hidden="true">💌</span>
-              <span class="text-xs tracking-widest uppercase text-[#295c78]" data-i18n="keepsakePhotoPlaceholder">Photo will be placed here</span>
-            </div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/70 bg-white/30" data-photo-container="avatar"></div>
             <h3 class="font-display text-xl font-semibold text-[#082438] mt-4" data-i18n="keepsakeAvatarTitle">A Gift from a Friend</h3>
             <p class="text-sm leading-relaxed text-[#143f59] mt-1.5" data-i18n="keepsakeAvatarText">Before AI became part of everyday life, a friend had someone make this adorable avatar just for me. It may seem ordinary now, but it is still deeply precious to me.</p>
           </article>
@@ -1480,7 +1474,7 @@
           </div>
           <div class="text-center mt-3">
             <p id="travelActiveTitle" class="font-display text-lg sm:text-xl font-semibold text-[#082438]">Guizhou · Scenic Views · 01</p>
-            <p id="travelActiveNote" class="text-xs sm:text-sm text-[#295c78] mt-1.5">A place to keep a photograph from a journey I want to remember.</p>
+            <p id="travelActiveNote" class="text-xs sm:text-sm text-[#295c78] mt-1.5"></p>
           </div>
         </div>
       </div>
@@ -1619,7 +1613,6 @@ keepsakesTitle: "Two More Things I Hold Dear",
         keepsakeTrackText: "A photograph of the school track where I ran laps with friends and watched the rare evening clouds.",
         keepsakeAvatarTitle: "A Gift from a Friend",
         keepsakeAvatarText: "Before AI became part of everyday life, a friend had someone make this adorable avatar just for me. It may seem ordinary now, but it is still deeply precious to me.",
-        keepsakePhotoPlaceholder: "Photo will be placed here",
                 closingThought: "Every journey leaves a memory; every dream gives me somewhere to go.",
         footerNote: "Personal Memory Journal",
         backTop: "↑ Back to Top",
@@ -1714,10 +1707,9 @@ keepsakesTitle: "Two More Things I Hold Dear",
         foodLabel: "江苏美食 · 3D 美食轮盘",
 keepsakesTitle: "还有两件珍贵的纪念",
         keepsakeTrackTitle: "操场上的时光",
-        keepsakeTrackText: "放学后和朋友一起跑圈、等待偶尔出现的晚霞——这里留给那张操场的照片。",
+        keepsakeTrackText: "放学后和朋友一起跑圈，等到偶尔出现的晚霞。",
         keepsakeAvatarTitle: "朋友送我的定制头像",
         keepsakeAvatarText: "在还没有 AI 的时候，朋友特意找人给我定制了一个可爱的头像。如今它也许显得平凡普通，但对我来说依旧弥足珍贵。",
-        keepsakePhotoPlaceholder: "照片位置 · 等待放入照片",
                 closingThought: "愿以后的日子里，有想去的远方，也有树荫下的暖阳与日暮晚霞。",
         footerNote: "个人成长与记忆手记",
         backTop: "↑ 回到顶部",
@@ -1812,10 +1804,9 @@ keepsakesTitle: "还有两件珍贵的纪念",
         foodLabel: "Gastronomía de Jiangsu · Carrusel 3D",
 keepsakesTitle: "Otros dos recuerdos muy queridos",
         keepsakeTrackTitle: "Un recuerdo de la pista",
-        keepsakeTrackText: "Las vueltas después de clase con mis amigos y aquellas nubes al atardecer: aquí irá la foto de la pista.",
+        keepsakeTrackText: "Las vueltas después de clase con mis amigos y aquellas nubes al atardecer.",
         keepsakeAvatarTitle: "Un avatar hecho para mí por una amiga",
         keepsakeAvatarText: "Antes de que la IA formara parte de nuestra vida cotidiana, una amiga encargó para mí este adorable avatar. Hoy quizá parezca sencillo, pero sigue siendo muy valioso para mí.",
-        keepsakePhotoPlaceholder: "Espacio reservado para la foto",
                 closingThought: "Que los días traigan viajes lejanos, sombra cálida y cielos que merezcan ser contemplados.",
         footerNote: "Diario Personal de Memorias",
         backTop: "↑ Volver Arriba",
@@ -1985,11 +1976,7 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
           tint: "from-[#d8eef5] via-[#f2f7f6] to-[#f8ecd8]",
           motif: group.motif,
           title: { en: group.en + suffix, zh: group.zh + zhSuffix, es: group.es + suffix },
-          note: {
-            en: "A place to keep a photograph from a journey I want to remember.",
-            zh: "为这段旅途留一个位置，等照片放进来，再把沿途风景好好珍藏。",
-            es: "Un espacio para guardar una fotografía de un viaje que quiero conservar."
-          }
+          note: { en: "", zh: "", es: "" }
         };
       })
     );
@@ -2170,7 +2157,7 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
           const item = this.items[this.activeIndex];
           this.counterEl.textContent = `${String(this.activeIndex + 1).padStart(2, "0")} / ${String(this.count).padStart(2, "0")}`;
           this.titleEl.textContent = item.title[currentLang];
-          this.noteEl.textContent = item.note[currentLang];
+          this.noteEl.textContent = (item.note && item.note[currentLang]) || "";
         }
 
         // Refresh card mini-captions on language change
@@ -3699,9 +3686,9 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
                <span class="font-display italic text-sm text-[#355e6a]">${item.title[currentLang]}</span>`
           }
         </div>
-        <p class="text-sm sm:text-base text-[#1c3d47] leading-relaxed">
-          ${item.note[currentLang]}
-        </p>
+        ${item.note && item.note[currentLang]
+          ? `<p class="text-sm sm:text-base text-[#1c3d47] leading-relaxed">${item.note[currentLang]}</p>`
+          : ""}
       `;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
