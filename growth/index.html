@@ -8655,7 +8655,7 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
         isPortrait: true
       });
 
-      travelCarousel = new CurvedPhotoCarousel({ stageId: "travelCarouselStage", ringId: "travelCarouselRing", prevBtnId: "travelPrev", nextBtnId: "travelNext", counterId: "travelCounter", titleId: "travelActiveTitle", noteId: "travelActiveNote", items: TRAVEL_PHOTOS, isPortrait: true });
+      if (document.getElementById("travelCarouselStage")) travelCarousel = new CurvedPhotoCarousel({ stageId: "travelCarouselStage", ringId: "travelCarouselRing", prevBtnId: "travelPrev", nextBtnId: "travelNext", counterId: "travelCounter", titleId: "travelActiveTitle", noteId: "travelActiveNote", items: TRAVEL_PHOTOS, isPortrait: true });
       document.querySelectorAll("[data-photo-container]").forEach((slot) => {
         const path = PERSONAL_PHOTO_PATHS[slot.dataset.photoContainer];
         if (path) {
