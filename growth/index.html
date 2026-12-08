@@ -1623,7 +1623,6 @@ keepsakesTitle: "Two More Things I Hold Dear",
                 closingThought: "Every journey leaves a memory; every dream gives me somewhere to go.",
         footerNote: "Personal Memory Journal",
         backTop: "↑ Back to Top",
-        modalReplaceTip: "Photo Slot Ready — Add your image path in src: \"...\" inside the script when ready."
       },
       zh: {
         headerName: "尹舒祺 · Shuqi Yin",
@@ -1722,7 +1721,6 @@ keepsakesTitle: "还有两件珍贵的纪念",
                 closingThought: "愿以后的日子里，有想去的远方，也有树荫下的暖阳与日暮晚霞。",
         footerNote: "个人成长与记忆手记",
         backTop: "↑ 回到顶部",
-        modalReplaceTip: "相框已预留好位置 —— 后续只需在代码对应照片的 src: \"\" 中填入照片路径即可显示。"
       },
       es: {
         headerName: "Shuqi Yin · 尹舒祺",
@@ -1821,7 +1819,6 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
                 closingThought: "Que los días traigan viajes lejanos, sombra cálida y cielos que merezcan ser contemplados.",
         footerNote: "Diario Personal de Memorias",
         backTop: "↑ Volver Arriba",
-        modalReplaceTip: "Marco listo — Solo tienes que añadir la ruta de tu foto en src: \"...\" dentro del código."
       }
     };
 
@@ -3687,7 +3684,6 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
     function openPhotoModal(item, index, total) {
       const modal = document.getElementById("photoModal");
       const content = document.getElementById("photoModalContent");
-      const tip = I18N[currentLang].modalReplaceTip;
 
       content.innerHTML = `
         <div class="text-xs tracking-[0.2em] uppercase text-[#7c6548]">
@@ -3706,9 +3702,6 @@ keepsakesTitle: "Otros dos recuerdos muy queridos",
         <p class="text-sm sm:text-base text-[#1c3d47] leading-relaxed">
           ${item.note[currentLang]}
         </p>
-        <div class="p-3.5 rounded-2xl bg-white/75 border border-[#c5a880]/30 text-xs text-[#557e8a]">
-          ${tip}
-        </div>
       `;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
