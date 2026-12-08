@@ -715,6 +715,7 @@
         <a href="#chapter-zhejiang" class="hover:text-[#082438] transition" data-i18n="navZhejiang">IV. Zhejiang & Pool</a>
         <a href="#chapter-newyear" class="hover:text-[#082438] transition" data-i18n="navNewYear">V. New Year Fireworks</a>
         <a href="#chapter-middleschool" class="hover:text-[#082438] transition" data-i18n="navMiddleSchool">VI. Sunset Track</a>
+        <a href="#dream-life" class="hover:text-[#082438] transition" data-i18n="navTravel">VII. Travel Journal</a>
       </nav>
 
       <!-- Right: Trilingual Switcher (EN default / 中文 / ES) -->
@@ -1458,6 +1459,33 @@
 
     </section>
 
+
+    <!-- ======================================================================
+         TRAVEL JOURNAL · PLACES I HAVE BEEN
+         ====================================================================== -->
+    <section id="dream-life" class="scroll-mt-24 space-y-8 pt-8">
+      <div class="text-center space-y-3 sky-essay">
+        <p class="font-display italic text-sm sm:text-base tracking-widest text-[#143f59]" data-i18n="dreamLifeKicker">Travel Journal</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#082438]" data-i18n="dreamLifeTitle">Places I Have Been</h2>
+        <p class="max-w-3xl mx-auto px-4 text-sm sm:text-base leading-relaxed text-[#143f59]" data-i18n="dreamLifeIntro">Journeys near and far — drag, scroll or tap a frame to see a photograph from the road.</p>
+        <div class="w-16 h-[1px] bg-white/75 mx-auto"></div>
+      </div>
+      <div class="max-w-5xl mx-auto space-y-5">
+        <div class="relative">
+          <div id="travelCarouselStage" class="carousel-stage"><div id="travelCarouselRing" class="carousel-ring"></div></div>
+          <div class="flex items-center justify-center gap-3 mt-2">
+            <button type="button" id="travelPrev" class="pill-nav-btn" aria-label="Previous photo">←</button>
+            <span id="travelCounter" class="text-xs tracking-widest text-[#143f59]">01 / 21</span>
+            <button type="button" id="travelNext" class="pill-nav-btn" aria-label="Next photo">→</button>
+          </div>
+          <div class="text-center mt-3">
+            <p id="travelActiveTitle" class="font-display text-lg sm:text-xl font-semibold text-[#082438]">Guizhou · Scenic Views · 01</p>
+            <p id="travelActiveNote" class="text-xs sm:text-sm text-[#295c78] mt-1.5">A place to keep a photograph from a journey I want to remember.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     </main>
 
   <!-- ========================================================================
@@ -1507,6 +1535,7 @@
         navZhejiang: "IV. Zhejiang & Pool",
         navNewYear: "V. New Year Fireworks",
         navMiddleSchool: "VI. Sunset Track",
+        navTravel: "VII. Travel Journal",
         heroKicker: "A Quiet Archive of Growing Up",
         heroTitle: "Shuqi Yin · Traces of Growing Up",
         heroVerse: "“Every place we once called home leaves a gentle light inside us—an unhurried chronicle of childhood skies, warm hands, and flavors remembered across oceans.”",
@@ -1570,9 +1599,9 @@
           <p>When we were lucky, that hour brought <strong>sunset fire clouds</strong> across the sky—so breathtakingly beautiful. Even though we often wished for rain back then because a rainy day meant no running, looking back now, the even more precious memory is those rare fire clouds, the gorgeous sky, and laughing and joking around with my best friends—truly such a happy moment.</p>
         `,
         essay6Sign: "— For rare sunset fire clouds, running laps at five, and laughing with best friends",
-                dreamLifeKicker: "A Life I Look Forward To",
-        dreamLifeTitle: "The Places I Dream of Seeing",
-        dreamLifeIntro: "I love traveling and discovering new places. This carousel is waiting for photographs from my journeys across China and beyond.",
+                dreamLifeKicker: "Travel Journal",
+        dreamLifeTitle: "Places I Have Been",
+        dreamLifeIntro: "Journeys near and far — drag, scroll or tap a frame to see a photograph from the road.",
         travelKicker: "Journeys & Landscapes",
         travelTitle: "Places I Have Been",
         travelHint: "Browse the 21 reserved photo spaces by dragging, scrolling, or tapping a frame.",
@@ -1605,6 +1634,7 @@ keepsakesTitle: "Two More Things I Hold Dear",
         navZhejiang: "四、浙江与泳池",
         navNewYear: "五、老家除夕烟花",
         navMiddleSchool: "六、日暮操场跑圈",
+        navTravel: "七、我去过的地方",
         heroKicker: "岁月与生长手记",
         heroTitle: "尹舒祺 · 成长轨迹手记",
         heroVerse: "“每一个曾经生活过的地方，都会在心底留下一束温柔的光——记录童年的晴空、温暖的陪伴，以及跨越山海依然清晰的烟火味道。”",
@@ -1668,9 +1698,9 @@ keepsakesTitle: "Two More Things I Hold Dear",
           <p>运气好的时候，那个时间可以看见日落时的<strong>火烧云</strong>，特别美特别美。虽然当时我们经常盼着下雨，因为下雨天就不用去跑步了；不过现在回想起来，更珍贵的记忆是当时少见的火烧云，因为美丽的天空，还有跟好朋友一起欢笑打闹，真的是很幸福的瞬间。</p>
         `,
         essay6Sign: "—— 记少见的日落火烧云、放学操场跑圈，与好朋友欢笑打闹的幸福瞬间",
-                dreamLifeKicker: "我期盼的生活",
-        dreamLifeTitle: "去更多地方看看",
-        dreamLifeIntro: "我很喜欢旅行、出去玩。法国、意大利和中国各地的风景，都在这只轮盘里等着被照片一一珍藏。",
+                dreamLifeKicker: "旅行手记",
+        dreamLifeTitle: "我去过的地方",
+        dreamLifeIntro: "近处与远方的旅途——拖动、滚动或点选相框，翻看一路上的照片。",
         travelKicker: "旅途与风景",
         travelTitle: "走过的地方",
         travelHint: "拖动、滚动或点击相框，浏览这 21 个照片位置。",
@@ -1703,6 +1733,7 @@ keepsakesTitle: "还有两件珍贵的纪念",
         navZhejiang: "IV. Zhejiang y Piscina",
         navNewYear: "V. Fuegos de Año Nuevo",
         navMiddleSchool: "VI. Pista al Atardecer",
+        navTravel: "VII. Diario de viajes",
         heroKicker: "Un Archivo Íntimo de Crecimiento",
         heroTitle: "Shuqi Yin · Huellas de Crecimiento",
         heroVerse: "“Cada lugar que alguna vez llamamos hogar deja una luz serena en nuestro interior: una crónica pausada de cielos de infancia, manos cálidas y sabores que cruzan océanos.”",
@@ -1766,9 +1797,9 @@ keepsakesTitle: "还有两件珍贵的纪念",
           <p>Cuando teníamos suerte, a esa hora podíamos ver <strong>nubes de fuego del atardecer</strong>, preciosas de verdad. Aunque en aquel momento muchas veces deseábamos que lloviera porque un día de lluvia significaba no tener que correr, al recordarlo ahora, el recuerdo aún más valioso son aquellas escasas nubes de fuego, el cielo tan hermoso y reír y bromear con mis mejores amigos: de verdad fue un instante muy feliz.</p>
         `,
         essay6Sign: "— Por las nubes de fuego al atardecer, las vueltas a las cinco y las risas con mis mejores amigos",
-                dreamLifeKicker: "La vida que espero",
-        dreamLifeTitle: "Lugares que sueño con conocer",
-        dreamLifeIntro: "Me encanta viajar y descubrir sitios nuevos. Este carrusel guarda espacio para las fotografías de mis viajes por China y otros lugares.",
+                dreamLifeKicker: "Diario de viajes",
+        dreamLifeTitle: "Lugares donde he estado",
+        dreamLifeIntro: "Viajes cerca y lejos — arrastra, desplázate o toca un marco para ver una fotografía del camino.",
         travelKicker: "Viajes y paisajes",
         travelTitle: "Lugares que he visitado",
         travelHint: "Explora los 21 espacios para fotos arrastrando, desplazándote o tocando un marco.",
